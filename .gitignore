@@ -1,0 +1,21 @@
+# 開発環境・ビルド成果物
+node_modules/
+bin/
+obj/
+dist/
+.vs/
+.env
+.env.*
+!.env.example
+
+# ローカルデータと SQLite の補助ファイル
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# ローカルエディター設定
+.vscode/
