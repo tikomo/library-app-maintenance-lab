@@ -3,7 +3,7 @@
 ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返却を題材に設計から学ぶプロジェクトです。現時点では要件定義までを整理しており、アプリはまだ実装していません。
 
 - [要件定義書](docs/requirements/requirements.md)
-- [基本設計書（初稿）](docs/design/basic-design.md)
+- [基本設計書](docs/design/basic-design.md)
 - [学習記事：要件定義編](articles/01-requirements.md)
 - [学習記事：要件定義のチェック編](articles/02-requirements-review.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
