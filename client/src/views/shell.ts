@@ -15,7 +15,7 @@ export default class ShellView extends JetView {
     catch {
       this.replace({ id: "root", rows: [
         { template: "サーバーに接続できません。サーバーが起動しているか確認してください。", height: 70 },
-        { view: "button", value: "再接続", width: 140, click: () => void this.init() },
+        { cols: [{ view: "button", value: "再接続", width: 140, click: () => void this.init() }, {}] },
         {}
       ] });
     }
@@ -98,10 +98,10 @@ export default class ShellView extends JetView {
         column("title", "タイトル", 250), column("code", "管理番号"), column("borrowedOn", "貸出日"),
         column("dueOn", "返却期限"), { id: "overdue", header: "状態", template: (row: Loan) => row.overdue ? "期限超過" : "貸出中", width: 120 }
       ] },
-      { view: "button", value: "選択した本を返却", width: 200, click: () => run(async () => {
+      { cols: [{ view: "button", value: "選択した本を返却", width: 200, click: () => run(async () => {
         const row = selected("my-loans"); if (!row) throw new Error("本を選択してください。");
         await post("/loans/" + row.id + "/return"); await this.loadLoans(); await this.showNotice();
-      }) }
+      }) }, {}] }
     ] }, area);
     void run(() => this.loadLoans());
   }
@@ -112,11 +112,11 @@ export default class ShellView extends JetView {
       { view: "datatable", id: "notices-table", select: "row", columns: [
         column("message", "内容", 400), column("createdAt", "作成日時", 200), column("clearedAt", "クリア日時", 200)
       ] },
-      { view: "button", value: "選択した通知をクリア", width: 220, click: () => run(async () => {
+      { cols: [{ view: "button", value: "選択した通知をクリア", width: 220, click: () => run(async () => {
         const row = selected("notices-table"); if (!row) throw new Error("通知を選択してください。");
         await post("/notifications/" + row.id + "/clear");
         fill("notices-table", await get<Notice[]>("/notifications")); await this.showNotice();
-      }) }
+      }) }, {}] }
     ] }, area);
     void run(async () => fill("notices-table", await get<Notice[]>("/notifications")));
   }
