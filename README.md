@@ -1,6 +1,8 @@
 # 図書館アプリを作りながら学ぶ
 
-ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返却を題材に設計から学ぶプロジェクトです。基本設計のレビューまで進みました。アプリはまだ実装していません。
+ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返却を題材に設計から学ぶプロジェクトです。学習用アプリの初版を実装しています。
+
+- [アプリの起動と確認](docs/implementation/getting-started.md)
 
 - [要件定義書](docs/requirements/requirements.md)
 - [基本設計書](docs/design/basic-design.md)
@@ -13,7 +15,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [基本設計のレビュー結果](docs/reviews/02-basic-design-architect.md)
 - [基本設計レビュー後の検討メモ](docs/reviews/03-basic-design-follow-up.md)
 
-今後、開発環境、フロントエンド、バックエンド、動作確認の資料を追加する予定です。
+実装上の仮の判断や、残っている確認は[現在の状況と判断一覧](docs/project-status.md)に記録しています。
 
 ## 記事を書くとき
 

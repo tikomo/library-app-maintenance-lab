@@ -1,0 +1,5 @@
+html, body, #app { margin: 0; width: 100%; height: 100%; }
+.app-header { background: #214963; color: white; font-size: 19px; font-weight: bold; }
+.message-bar { background: #edf5fa; color: #173f59; }
+.app-footer { background: #f3f6f8; color: #526674; text-align: center; }
+.webix_view .webix_template { box-sizing: border-box; }

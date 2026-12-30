@@ -1,0 +1,15 @@
+{
+  "name": "Library Learning",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "forwardPorts": [5173, 5294],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit", "dbaeumer.vscode-eslint"]
+    }
+  },
+  "postCreateCommand": "dotnet tool restore && dotnet restore server/server.csproj && cd client && npm ci",
+  "remoteEnv": { "ASPNETCORE_ENVIRONMENT": "Development" }
+}
