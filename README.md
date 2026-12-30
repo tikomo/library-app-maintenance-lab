@@ -7,6 +7,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [現在の状況と判断一覧](docs/project-status.md)
 - [学習記事：要件定義編](articles/01-requirements.md)
 - [学習記事：要件定義のチェック編](articles/02-requirements-review.md)
+- [学習記事：基本設計編](articles/03-basic-design.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
 
 今後、基本設計、フロントエンド、バックエンド、動作確認の資料を追加する予定です。
