@@ -11,6 +11,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [学習記事：基本設計のチェック編](articles/04-basic-design-review.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
 - [基本設計のレビュー結果](docs/reviews/02-basic-design-architect.md)
+- [基本設計レビュー後の検討メモ](docs/reviews/03-basic-design-follow-up.md)
 
 今後、開発環境、フロントエンド、バックエンド、動作確認の資料を追加する予定です。
 

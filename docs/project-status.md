@@ -9,6 +9,7 @@
 - **要件のチェック**：試作スキルを使った確認を実施。[レビュー結果](reviews/01-requirements-reframe.md)
 - **基本設計**：全体像を作成して一区切り。未決定事項は残っている。[基本設計書](design/basic-design.md)
 - **基本設計のAIレビュー**：Astraで[試作スキル](../.agents/skills/architect-design-review/SKILL.md)を使い、[レビュー結果](reviews/02-basic-design-architect.md)を記録。下表のR1〜R3は未決定。提案の採否はまだ決めていない。
+- **レビュー後の検討**：[別紙の検討メモ](reviews/03-basic-design-follow-up.md)にR1〜R3の判断時期と運用を含む候補を記録。対応の要否は今後相談する。
 - **環境構築・アプリ実装**：未着手。
 
 ## 決定済み
