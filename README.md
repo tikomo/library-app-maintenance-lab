@@ -4,6 +4,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 
 - [アプリの起動と確認](docs/implementation/getting-started.md)
 - [画面の確認項目とシナリオ](docs/verification/test-cases.md)
+- [画面別テストケース一覧（レビュー用）](docs/verification/manual-test-cases.md)
 - [画面キャプチャーの一覧](docs/verification/captures/README.md)
 - [動作確認スキル](.agents/skills/verify-library-app/SKILL.md)
 
