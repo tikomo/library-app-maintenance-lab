@@ -13,6 +13,7 @@
 - **環境構築・アプリ実装**：学習用の初版を作成。[起動と確認](implementation/getting-started.md)。Dev Containerの設定は未検証。仮実装の選択は下記に記録し、採否は今後相談する。
 - **画面の動作確認**：[確認項目とシナリオ](verification/test-cases.md)と、pstackを参考にした[プロジェクト用スキル](../.agents/skills/verify-library-app/SKILL.md)を作成。Playwrightで主要な画面とダイアログを開き、貸出・返却を確認し、[17枚の画面画像](verification/captures/2026-12-31T00-13-12-603Z-1f6d52b3/README.md)を保存。入力異常・通知発生・同時操作や見た目全体の自動判定は未実施。
 - **人向けテストケース**：manual-testingを使い、[画面別テストケース一覧の初稿](verification/manual-test-cases.md)を作成。確認する利用者の列と、役割・画面・状態・処理経路・期待結果が同じで、実行結果に根拠を残せる場合の操作省略候補を追記。今後も使えるよう[プロジェクト用スキル](../.agents/skills/manual-testing/SKILL.md)に判断方針を記録。役割区分・内容・優先度は利用者による確認待ちで、一覧に記載したケースは今回まだ実行していない。
+- **シナリオテストのスキル**：`scenario-test-design` も試してみたいが、現時点では保留。スキルの実行やシナリオ作成はしていない。
 - **実装レビュー**：interrogateを参考に貸出・返却を確認し、貸出と蔵書の利用停止が重なった場合の不整合を再現した。[レビュー結果](reviews/04-interrogate-loans.md)。対応の要否は未決定。認証と期限通知のブラウザー確認は環境上の理由で未完了。
 
 ## 初版の仮実装と確認状況

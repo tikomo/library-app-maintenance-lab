@@ -20,6 +20,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [学習記事：アプリの実装編](articles/05-implementation.md)
 - [学習記事：画面の動作確認編](articles/06-verification-skill.md)
 - [学習記事：実装のレビュー編](articles/07-implementation-review.md)
+- [学習記事：画面別テストケース編](articles/08-manual-test-cases.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
 - [基本設計のレビュー結果](docs/reviews/02-basic-design-architect.md)
 - [基本設計レビュー後の検討メモ](docs/reviews/03-basic-design-follow-up.md)
