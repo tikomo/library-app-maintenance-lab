@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 import sys
 import yaml
+from screen_layout import SCREEN_DEFAULTS
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'docs/verification/manual-test-cases.md'
@@ -83,6 +84,7 @@ def main():
     data = {'version': 1, 'title': '図書館アプリ テスト項目書',
             'source': 'docs/verification/manual-test-cases.md',
             'notes': 'ケース別の詳しい事前状態は操作・手順にも記載。実施結果はexecutionsに記録する。',
+            'screen_groups': SCREEN_DEFAULTS, 'case_preconditions': {},
             'overlap_notes': overlap_notes, 'cases': cases}
     try:
         with DEST.open('x', encoding='utf-8', newline='\n') as stream:

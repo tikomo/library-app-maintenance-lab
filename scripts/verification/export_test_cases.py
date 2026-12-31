@@ -11,14 +11,20 @@ from openpyxl import Workbook
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
+from screen_layout import SCREEN_DEFAULTS
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_YAML = ROOT / 'docs/verification/manual-test-cases.yaml'
 DEFAULT_OUTPUT_DIR = ROOT / 'docs/verification/excel'
 RESULTS = {'OK', 'NG', '保留', '対象外', '未実施'}
-HEADERS = ['No.', '大分類（画面）', '中分類', '小分類・テスト項目', '優先度',
-           '確認する利用者', '実施役割', '前提', '操作・手順', '期待結果',
+HEADERS = ['No.', '中分類', '小分類・テスト項目', '優先度',
+           '確認する利用者', '実施役割', '個別の前提', '操作・手順', '期待結果',
            '結果', '担当者', '実施日', '結果メモ']
+GENERAL_PRECONDITIONS = {
+    '一般ユーザーで操作できる状態', '管理者で操作できる状態', '対象の役割でログインできる状態',
+    'ログイン前の状態', '複数の一般ユーザーを使える状態', '一般ユーザーと管理者を切り替えられる状態',
+    '利用者・準備方法はケースの条件を確認',
+}
 
 def plain(value):
     value = str(value or '').replace('`', '').replace('**', '')
@@ -61,6 +67,25 @@ def validate(data):
             for field in ('assignee', 'notes'):
                 if execution.get(field) is not None and not isinstance(execution[field], str):
                     raise ValueError(f'{case_id}: {field}は文字列で指定してください。')
+    groups = data.get('screen_groups', SCREEN_DEFAULTS)
+    if not isinstance(groups, list) or not groups:
+        raise ValueError('screen_groupsに画面ごとのシート名と共通前提を指定してください。')
+    categories, sheet_names = set(), {'実施上の注意'}
+    for group in groups:
+        if not isinstance(group, dict) or any(not isinstance(group.get(k), str) or not group[k] for k in ('category', 'sheet', 'precondition')):
+            raise ValueError('各screen_groupsにcategory、sheet、preconditionを指定してください。')
+        if group['category'] in categories or group['sheet'].casefold() in {name.casefold() for name in sheet_names}:
+            raise ValueError(f'画面分類またはシート名が重複しています: {group}')
+        if len(group['sheet']) > 31 or re.search(r'[\\/*?:\[\]]', group['sheet']):
+            raise ValueError(f'Excelで使用できないシート名です: {group["sheet"]}')
+        categories.add(group['category']); sheet_names.add(group['sheet'])
+    missing = {case['large_category'] for case in data['cases']} - categories
+    if missing: raise ValueError(f'画面の共通前提がありません: {sorted(missing)}')
+    conditions = data.get('case_preconditions', {})
+    if not isinstance(conditions, dict): raise ValueError('case_preconditionsはケースIDごとの辞書にしてください。')
+    if set(conditions) - ids: raise ValueError(f'存在しないケースIDの前提があります: {sorted(set(conditions) - ids)}')
+    if any(not isinstance(value, str) for value in conditions.values()):
+        raise ValueError('case_preconditionsの値は文字列にしてください。')
     return len(ids)
 
 def row_height(values, widths):
@@ -70,46 +95,56 @@ def row_height(values, widths):
                  for i, v in enumerate(values)), default=1)
     return min(180, max(30, 16 * lines + 8))
 
-def write_sheet(workbook, data):
-    ws = workbook.active
-    ws.title = 'テスト項目'
+def write_sheet(workbook, data, group, cases, first=False):
+    ws = workbook.active if first else workbook.create_sheet()
+    ws.title = group['sheet']
     ws.sheet_view.showGridLines = False
     ws.sheet_view.zoomScale = 80
-    ws.freeze_panes = 'C5'
-    widths = [12, 23, 20, 29, 10, 21, 19, 37, 68, 68, 11, 16, 15, 40]
+    ws.freeze_panes = 'C6'
+    widths = [12, 20, 29, 10, 21, 19, 45, 68, 68, 11, 16, 15, 40]
     for index, width in enumerate(widths, 1): ws.column_dimensions[get_column_letter(index)].width = width
-    ws.merge_cells('A1:N1')
-    ws['A1'] = data.get('title', 'テスト項目書')
+    ws.merge_cells('A1:M1')
+    ws['A1'] = f'{data.get("title", "テスト項目書")} / {group["category"]}'
     ws['A1'].font = Font(name='Meiryo', size=17, bold=True, color='FFFFFF')
     ws['A1'].fill = PatternFill('solid', fgColor='173D54')
     ws['A1'].alignment = Alignment(vertical='center')
     ws.row_dimensions[1].height = 32
-    ws.merge_cells('A2:N2')
-    ws['A2'] = '画面別の確認項目  |  結果・担当者・実施日はYAMLで管理  |  個別の事前状態は手順欄にも記載'
+    ws.merge_cells('A2:M2')
+    ws['A2'] = '共通環境：普段のデータと異なる専用の試験用DBを使用。結果・担当者・実施日はYAMLで管理。'
     ws['A2'].font = Font(name='Meiryo', size=10, color='435B6A')
     ws['A2'].alignment = Alignment(vertical='center')
     ws.row_dimensions[2].height = 25
-    ws.merge_cells('A3:N3')
-    row_count = sum(len(case['executions']) for case in data['cases'])
-    ws['A3'] = f'ケース {len(data["cases"])}件 / 実施行 {row_count}件  （共通ケースは一般・管理者を別行に表示）'
+    ws.merge_cells('A3:M3')
+    ws['A3'] = '画面の共通前提：' + group['precondition']
     ws['A3'].font = Font(name='Meiryo', size=10, bold=True, color='245A70')
-    ws['A3'].alignment = Alignment(vertical='center')
-    ws.row_dimensions[3].height = 23
+    ws['A3'].alignment = Alignment(vertical='center', wrap_text=True)
+    ws['A3'].fill = PatternFill('solid', fgColor='EAF4F7')
+    ws.row_dimensions[3].height = 32
+    ws.merge_cells('A4:M4')
+    row_count = sum(len(case['executions']) for case in cases)
+    ws['A4'] = f'ケース {len(cases)}件 / 実施行 {row_count}件　共通ケースは一般・管理者を別行に表示'
+    ws['A4'].font = Font(name='Meiryo', size=10, color='435B6A')
+    ws['A4'].alignment = Alignment(vertical='center')
+    ws.row_dimensions[4].height = 22
     header_fill = PatternFill('solid', fgColor='245A70')
     for column, value in enumerate(HEADERS, 1):
-        cell = ws.cell(4, column, value)
+        cell = ws.cell(5, column, value)
         cell.font = Font(name='Meiryo', size=10, bold=True, color='FFFFFF')
         cell.fill = header_fill
         cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-    ws.row_dimensions[4].height = 30
+    ws.row_dimensions[5].height = 30
     soft = Side(style='hair', color='D8E3E9')
-    row_index = 5
-    for case in data['cases']:
+    row_index = 6
+    for case in cases:
         for execution in case['executions']:
             date_value = execution.get('date')
             if isinstance(date_value, str) and date_value: date_value = date.fromisoformat(date_value)
-            values = [case['id'], case['large_category'], case['middle_category'], case['test_item'],
-                      case['priority'], case['target_role'], execution['role'], case['precondition'],
+            original = case['precondition']
+            specific = data.get('case_preconditions', {}).get(case['id'], '')
+            extra = original if original not in GENERAL_PRECONDITIONS else ''
+            case_precondition = '\n'.join(dict.fromkeys(part for part in (specific, extra) if part))
+            values = [case['id'], case['middle_category'], case['test_item'],
+                      case['priority'], case['target_role'], execution['role'], case_precondition,
                       case['procedure'], case['expected'], execution.get('result'),
                       execution.get('assignee'), date_value, execution.get('notes')]
             for column, value in enumerate(values, 1):
@@ -118,19 +153,20 @@ def write_sheet(workbook, data):
                 if isinstance(value, str): cell.data_type = 's'
                 cell.font = Font(name='Meiryo', size=10, color='243946', bold=(column == 1))
                 cell.fill = PatternFill('solid', fgColor='F2F7F9' if row_index % 2 == 0 else 'FFFFFF')
-                cell.alignment = Alignment(horizontal='center' if column in (1, 5, 7, 11, 13) else 'left',
+                cell.alignment = Alignment(horizontal='center' if column in (1, 4, 6, 10, 12) else 'left',
                                            vertical='center', wrap_text=True)
                 cell.border = Border(bottom=soft)
-                if column == 13: cell.number_format = 'yyyy/mm/dd'
+                if column == 12: cell.number_format = 'yyyy/mm/dd'
             ws.row_dimensions[row_index].height = row_height(values, widths)
             row_index += 1
-    ws.auto_filter.ref = f'A4:N{row_index-1}'
+    ws.auto_filter.ref = f'A5:M{row_index-1}'
     green = PatternFill('solid', fgColor='DFF2E7')
     red = PatternFill('solid', fgColor='FCE5E5')
     yellow = PatternFill('solid', fgColor='FFF3CF')
-    ws.conditional_formatting.add(f'K5:K{row_index-1}', CellIsRule(operator='equal', formula=['"OK"'], fill=green))
-    ws.conditional_formatting.add(f'K5:K{row_index-1}', CellIsRule(operator='equal', formula=['"NG"'], fill=red))
-    ws.conditional_formatting.add(f'K5:K{row_index-1}', CellIsRule(operator='equal', formula=['"保留"'], fill=yellow))
+    if row_index > 6:
+        ws.conditional_formatting.add(f'J6:J{row_index-1}', CellIsRule(operator='equal', formula=['"OK"'], fill=green))
+        ws.conditional_formatting.add(f'J6:J{row_index-1}', CellIsRule(operator='equal', formula=['"NG"'], fill=red))
+        ws.conditional_formatting.add(f'J6:J{row_index-1}', CellIsRule(operator='equal', formula=['"保留"'], fill=yellow))
     return row_count
 
 def write_notes(workbook, data):
@@ -148,7 +184,7 @@ def write_notes(workbook, data):
         ('未実施', '結果・担当者・実施日は未入力。OK・NG・保留・対象外・未実施を必要に応じてYAMLに記録する。', ''),
         ('共通ケース', '一般・管理者で別々に確認する候補は、同じケースIDを役割別に表示する。実行するかは一覧をレビューして決める。', ''),
         ('テスト用データ', '普段のデータと異なる専用DBを使う。期限の未来日テストも専用DBで行う。', ''),
-        ('未決定の条件', '期限当日・翌日の一覧表示のデータ準備など、手順や期待結果が未決定の項目がある。実施前に確認する。', ''),
+        ('個別の前提', '空欄は個別条件がないことを保証しない。操作・手順も確認し、不足する条件はYAMLに追記する。', ''),
         ('重複操作の扱い', '前提・役割・画面・状態・経路・期待結果が同じで、確認結果を参照できるときのみ、重複操作を省略する。', ''),
     ]
     for index, values in enumerate(rows, 3):
@@ -183,7 +219,10 @@ def main():
     output=args.output or DEFAULT_OUTPUT_DIR / f'test-cases-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}.xlsx'
     output.parent.mkdir(parents=True,exist_ok=True)
     wb=Workbook()
-    rows=write_sheet(wb,data)
+    rows = 0
+    for index, group in enumerate(data.get('screen_groups', SCREEN_DEFAULTS)):
+        cases = [case for case in data['cases'] if case['large_category'] == group['category']]
+        rows += write_sheet(wb, data, group, cases, first=index == 0)
     write_notes(wb,data)
     try:
         with output.open('xb') as stream: wb.save(stream)

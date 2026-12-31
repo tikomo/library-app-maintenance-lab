@@ -3,6 +3,7 @@ node_modules/
 bin/
 obj/
 dist/
+/scripts/verification/__pycache__/
 .vs/
 .env
 .env.*
