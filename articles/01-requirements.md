@@ -1,5 +1,7 @@
 # AIとアプリ開発 #1｜AIと要件定義
 
+**個人的なおすすめ度：★☆☆**　アプリの題材と要件を決めていく経過の記録です。
+
 > このシリーズでは、学習用のWebアプリを作りながら、公開されているAIスキルを試しています。きっかけと全体像は[第0回](https://github.com/tikomo/library-learning-app/blob/main/articles/00-series-introduction.md)にまとめています。
 
 年末になって、Codexのクレジットが毎日リセットされているような気がしています。OpenAIからの年末のプレゼントなのかな、なんて思いながら使っています。今回使ったのはCodexで、モデルは **gpt-6.1-terra** です。

@@ -1,5 +1,7 @@
 # AIとアプリ開発 #0｜このシリーズで試したいこと
 
+**個人的なおすすめ度：★★★**　シリーズを始めたきっかけと、全体の流れを知りたい方へ。
+
 年末年始になって、Codexのクレジットが結構すぐに使える状態に戻っているような気がしています。せっかくなので、普段あまりやっていないことを試してみたくなりました。
 
 今回は、他の人が公開しているAI向けのスキルを使いながら、一つのWebアプリを作ってみます。開発のどの段階で、どんなスキルを使い、実際にどう感じたかを記録するシリーズです。
@@ -37,6 +39,7 @@ Metaに関係するYouTube動画を見ていたときに知ったpotetoさんが
 | 詳細設計 | なし | 独立した詳細設計の工程は設けず、実装へ | 必要な部分は実装時に仮置きし、後で見直せるようにした |
 | [#5 実装](https://github.com/tikomo/library-learning-app/blob/main/articles/05-implementation.md) | [architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md)（考え方を参考） | 図書館アプリを実装 | ログイン、蔵書管理、貸出・返却、通知まで動く初版ができた |
 | [#6 動作確認](https://github.com/tikomo/library-learning-app/blob/main/articles/06-verification-skill.md) | [create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)（参考にして作成） | プロジェクト用の確認スキルとPlaywrightの操作を作成 | 主要な画面やダイアログの画像を17枚保存。すべての操作や見た目を保証するものではない |
+| [#7 実装のレビュー](https://github.com/tikomo/library-learning-app/blob/main/articles/07-implementation-review.md) | [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md)（参考にして実施） | 貸出・返却の実装をレビュー | 貸出と利用停止が重なる場合の不整合を再現し、対応するかどうかを検討した |
 
 これまでの試作スキルは、Cursor向けのものをCodexで使えるよう、その都度調整しています。また、スキルを使わない場合との比較はしていないので、どこまでスキル自体の効果なのかは分かりません。
 

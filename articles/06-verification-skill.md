@@ -1,5 +1,7 @@
 # AIとアプリ開発 #6｜動作確認スキルと画面キャプチャー
 
+**個人的なおすすめ度：★★☆**　動作確認スキルを参考に、画面操作とキャプチャーを試した記録です。
+
 > このシリーズでは、学習用のWebアプリを作りながら、公開されているAIスキルを試しています。きっかけと全体像は[第0回](https://github.com/tikomo/library-learning-app/blob/main/articles/00-series-introduction.md)にまとめています。
 
 [前回](https://github.com/tikomo/library-learning-app/blob/main/articles/05-implementation.md)、基本設計から学習用アプリを作りました。今回は、当初から気になっていたpotetoさんの[create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)を参考に、アプリの動作確認を試します。Codexのモデルは **gpt-6.1-terra**、MCPは使用していません。

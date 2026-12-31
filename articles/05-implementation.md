@@ -1,5 +1,7 @@
 # AIとアプリ開発 #5｜基本設計からアプリの実装まで
 
+**個人的なおすすめ度：★☆☆**　設計をもとにアプリを実装した経過の記録です。
+
 > このシリーズでは、学習用のWebアプリを作りながら、公開されているAIスキルを試しています。きっかけと全体像は[第0回](https://github.com/tikomo/library-learning-app/blob/main/articles/00-series-introduction.md)にまとめています。
 
 [前回](https://github.com/tikomo/library-learning-app/blob/main/articles/04-basic-design-review.md)は、基本設計書をAIのスキルで確認しました。今回は、その設計をもとにアプリを実装してもらいます。使ったのはCodex、モデルは **gpt-6.1-terra** です。

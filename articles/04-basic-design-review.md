@@ -1,5 +1,7 @@
 # AIとアプリ開発 #4｜基本設計書をAIでチェック
 
+**個人的なおすすめ度：★★☆**　設計レビューにスキルを試した記録。致命的な指摘はありませんでした。
+
 > このシリーズでは、学習用のWebアプリを作りながら、公開されているAIスキルを試しています。きっかけと全体像は[第0回](https://github.com/tikomo/library-learning-app/blob/main/articles/00-series-introduction.md)にまとめています。
 
 [前回](https://github.com/tikomo/library-learning-app/blob/main/articles/03-basic-design.md)まとめた基本設計書を、今回はCodexでチェックしました。前回の記事では、要件定義よりも設計の段階のほうが、AIが具体的な抜け漏れを見つけてくれるかもしれないと期待していました。
