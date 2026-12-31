@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
-    "verify:ui": "node scripts/verify-ui.mjs"
+    "verify:ui": "node scripts/verify-ui.mjs",
+    "verify:scenarios": "node scripts/verify-scenarios.mjs",
+    "verify:scenario": "node scripts/verify-scenario.mjs"
   },
   "dependencies": {
     "webix": "^11.4.0",

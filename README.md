@@ -6,6 +6,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [画面の確認項目とシナリオ](docs/verification/test-cases.md)
 - [画面別テストケース一覧（レビュー用）](docs/verification/manual-test-cases.md)
 - [リリース前の基本シナリオ案](docs/verification/release-test-scenarios.md)
+- [Playwrightによるシナリオ確認](docs/verification/playwright-scenarios.md)
 - [Excelテスト項目書とYAMLの使い方](docs/verification/excel-guide.md)
 - [画面キャプチャーの一覧](docs/verification/captures/README.md)
 - [動作確認スキル](.agents/skills/verify-library-app/SKILL.md)
