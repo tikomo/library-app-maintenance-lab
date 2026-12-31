@@ -24,39 +24,17 @@ Metaに関係するYouTube動画を見ていたときに知ったpotetoさんが
 
 ここはシリーズの途中経過です。スキルを使った結果と自分の感触を、各記事への入口としてまとめています。
 
-| 段階 | 試したこと | その時の結果・感想 |
-| --- | --- | --- |
-| [#1 要件定義](https://github.com/tikomo/library-learning-app/blob/main/articles/01-requirements.md) | Codexと相談して要件定義書を作成 | 図書館の貸出・返却を題材に決定。要件定義そのものでは、外部のスキルはまだ使っていない |
-| [#2 要件のチェック](https://github.com/tikomo/library-learning-app/blob/main/articles/02-requirements-review.md) | pstackのreframeを参考に、要件チェック用の試作スキルを作成 | 意外な指摘は多くなかったが、設計に進む前の確認点を整理できた |
-| [#3 基本設計](https://github.com/tikomo/library-learning-app/blob/main/articles/03-basic-design.md) | 画面・データ・APIなどの基本設計書を作成 | 決めていないことを一覧に残し、後で一つずつ判断することにした |
-| [#4 基本設計のチェック](https://github.com/tikomo/library-learning-app/blob/main/articles/04-basic-design-review.md) | pstackのarchitectを参考に、設計レビュー用の試作スキルを作成 | 条件によって起こりそうな点は挙がったが、致命的だと感じる指摘はなかった |
-| 詳細設計 | 独立した詳細設計の工程は設けず、実装へ | 必要な部分は実装時に仮置きし、後で見直せるようにした |
-| [#5 実装](https://github.com/tikomo/library-learning-app/blob/main/articles/05-implementation.md) | architectの考え方も参考に、図書館アプリを実装 | ログイン、蔵書管理、貸出・返却、通知まで動く初版ができた |
-| [#6 動作確認](https://github.com/tikomo/library-learning-app/blob/main/articles/06-verification-skill.md) | create-verification-skillを参考に、プロジェクト用の確認スキルとPlaywrightの操作を作成 | 主要な画面やダイアログの画像を17枚保存。すべての操作や見た目を保証するものではない |
+| 段階 | 試したスキル | 試したこと | その時の結果・感想 |
+| --- | --- | --- | --- |
+| [#1 要件定義](https://github.com/tikomo/library-learning-app/blob/main/articles/01-requirements.md) | なし | Codexと相談して要件定義書を作成 | 図書館の貸出・返却を題材に決定 |
+| [#2 要件のチェック](https://github.com/tikomo/library-learning-app/blob/main/articles/02-requirements-review.md) | [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md)（調整して使用） | 要件チェック用の試作スキルを作成 | 意外な指摘は多くなかったが、設計に進む前の確認点を整理できた |
+| [#3 基本設計](https://github.com/tikomo/library-learning-app/blob/main/articles/03-basic-design.md) | なし | 画面・データ・APIなどの基本設計書を作成 | 決めていないことを一覧に残し、後で一つずつ判断することにした |
+| [#4 基本設計のチェック](https://github.com/tikomo/library-learning-app/blob/main/articles/04-basic-design-review.md) | [architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md)（調整して使用） | 設計レビュー用の試作スキルを作成 | 条件によって起こりそうな点は挙がったが、致命的だと感じる指摘はなかった |
+| 詳細設計 | なし | 独立した詳細設計の工程は設けず、実装へ | 必要な部分は実装時に仮置きし、後で見直せるようにした |
+| [#5 実装](https://github.com/tikomo/library-learning-app/blob/main/articles/05-implementation.md) | [architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md)（考え方を参考） | 図書館アプリを実装 | ログイン、蔵書管理、貸出・返却、通知まで動く初版ができた |
+| [#6 動作確認](https://github.com/tikomo/library-learning-app/blob/main/articles/06-verification-skill.md) | [create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)（参考にして作成） | プロジェクト用の確認スキルとPlaywrightの操作を作成 | 主要な画面やダイアログの画像を17枚保存。すべての操作や見た目を保証するものではない |
 
 これまでの試作スキルは、Cursor向けのものをCodexで使えるよう、その都度調整しています。また、スキルを使わない場合との比較はしていないので、どこまでスキル自体の効果なのかは分かりません。
-
-## Codexとのやり取り
-
-ここからは、この記事のきっかけを相談したときの会話です。私の発言は、音声入力の言いよどみや明らかな誤変換を読みやすく整えています。Codexの表示メッセージは原文のままです。
-
-### 私
-
-すべての記事の冒頭に入れる文章を一緒に考えてほしいんですけど、まず、こういうことをやろうと思ったきっかけを話します。
-
-年末年始でクレジットが結構すぐにリセットされて使えるようになるので、あまりやったことがないことをやってみたくて。昔はスキルが大切で有効だと思っていたんですけど、最近はあまり有用性を感じていませんでした。自分のナレッジ、やってはいけないこと、プロジェクトのルールの3つは入れていますが、他のスキルはほぼ入れずにAIを使っています。
-
-そこでスキルを試したくなったんですけど、知らない人が作ったものを手当たり次第に動かすのではなく、ある程度有名なものを使いたいと思いました。Meta関連のYouTube動画を見ていて、そこに出てくるpotetoさんが公開しているスキルがあったので、使ってみようと思いました。
-
-その方のスキルは、AIを自動で回したりしているみたいなので、ものすごく高度なんだと思います。でも自分はそこまでたどり着いていないので、その中から有効そうで、自分のやっていることに合いそうなものを使ってみた感じです。
-
-一つのWebサイトを作るときに、こういう時はこのスキル、というふうに当てていって、実際の結果や使った肌感を書いていきたいです。導入記事というより、シャープゼロという感じですよね。一通り作った後に、要件定義や設計でどのスキルを使ってどうだったか、詳細設計は飛ばしたとか、そういう表をまとめていきたいと思っています。
-
----
-
-### Codex（作業中のメッセージ）
-
-それは第0回としてまとめると、シリーズ全体の入口になりそうです。まず、スキルを試したくなったきっかけと、これまで各段階で試した内容・感想を整理します。各記事の冒頭にも、第0回につながる短い共通の案内を入れる方向で考えます。発言の整えも続けます。
 
 ## このプロジェクト
 
