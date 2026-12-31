@@ -10,6 +10,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [要件定義書](docs/requirements/requirements.md)
 - [基本設計書](docs/design/basic-design.md)
 - [現在の状況と判断一覧](docs/project-status.md)
+- [学習記事：シリーズの紹介](articles/00-series-introduction.md)
 - [学習記事：要件定義編](articles/01-requirements.md)
 - [学習記事：要件定義のチェック編](articles/02-requirements-review.md)
 - [学習記事：基本設計編](articles/03-basic-design.md)
