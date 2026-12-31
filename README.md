@@ -7,6 +7,7 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [画面別テストケース一覧（レビュー用）](docs/verification/manual-test-cases.md)
 - [画面キャプチャーの一覧](docs/verification/captures/README.md)
 - [動作確認スキル](.agents/skills/verify-library-app/SKILL.md)
+- [画面別テスト設計スキル](.agents/skills/manual-testing/SKILL.md)
 
 - [要件定義書](docs/requirements/requirements.md)
 - [基本設計書](docs/design/basic-design.md)
