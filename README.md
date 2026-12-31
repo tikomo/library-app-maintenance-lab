@@ -1,6 +1,9 @@
-# 図書館アプリを作りながら学ぶ
+# 図書館アプリの開発・保守
 
-ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返却を題材に設計から学ぶプロジェクトです。学習用アプリの初版を実装しています。
+ASP.NET Core、Webix Jet、TypeScriptを使った図書館アプリを題材に、Issue対応、Git、テスト、PRといった開発・保守の流れを試すプロジェクトです。[元の学習プロジェクトと記事](https://github.com/tikomo/library-learning-app)から履歴を引き継いでいます。アプリは学習用の簡易認証を使っており、実際の公開には追加の検討が必要です。
+
+- [ブランチとworktreeの運用案](docs/development-workflow-draft.md)
+- [Issue対応のworktree準備スキル](.agents/skills/prepare-issue-worktree/SKILL.md)
 
 - [アプリの起動と確認](docs/implementation/getting-started.md)
 - [画面の確認項目とシナリオ](docs/verification/test-cases.md)
@@ -15,23 +18,8 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [要件定義書](docs/requirements/requirements.md)
 - [基本設計書](docs/design/basic-design.md)
 - [現在の状況と判断一覧](docs/project-status.md)
-- [学習記事：シリーズの紹介](articles/00-series-introduction.md)
-- [学習記事：要件定義編](articles/01-requirements.md)
-- [学習記事：要件定義のチェック編](articles/02-requirements-review.md)
-- [学習記事：基本設計編](articles/03-basic-design.md)
-- [学習記事：基本設計のチェック編](articles/04-basic-design-review.md)
-- [学習記事：アプリの実装編](articles/05-implementation.md)
-- [学習記事：画面の動作確認編](articles/06-verification-skill.md)
-- [学習記事：実装のレビュー編](articles/07-implementation-review.md)
-- [学習記事：画面別テストケース編](articles/08-manual-test-cases.md)
-- [学習記事：テスト項目書のExcel出力編](articles/09-excel-test-cases.md)
-- [学習記事：リリース前のシナリオテスト編](articles/10-release-scenario-tests.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
 - [基本設計のレビュー結果](docs/reviews/02-basic-design-architect.md)
 - [基本設計レビュー後の検討メモ](docs/reviews/03-basic-design-follow-up.md)
 
 実装上の仮の判断や、残っている確認は[現在の状況と判断一覧](docs/project-status.md)に記録しています。
-
-## 記事を書くとき
-
-各記事に、このプロジェクトのGitHubリポジトリ [tikomo/library-learning-app](https://github.com/tikomo/library-learning-app) へのリンクを記載します。
