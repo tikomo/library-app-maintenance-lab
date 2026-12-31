@@ -1,5 +1,7 @@
 # このプロジェクトの引き継ぎ
 
+- このリポジトリは `library-app-maintenance-lab`。アプリの継続開発・保守を疑似体験する。[ブランチとworktreeの運用案](docs/development-workflow-draft.md)は相談用で、未決定事項を確定済みと扱わない。
+- Issueや変更のためにworktreeを準備するときは、[prepare-issue-worktree](.agents/skills/prepare-issue-worktree/SKILL.md)を参照する。`main` と `develop` の役割や作業環境は、利用者と決めた範囲で扱う。
 - 作業開始時に [現在の状況と判断一覧](docs/project-status.md) を読み、今回の作業に必要な範囲で [要件定義書](docs/requirements/requirements.md) と [基本設計書](docs/design/basic-design.md) も確認する。
 - 利用者は、未決定事項を一覧で把握し、一つずつ相談して決める進め方を好む。多数の決断を一度に求めず、まず直近の作業に必要な項目から扱う。
 - 新しいまとまった実装・レビュー・設計作業を始める前に、作業の難しさとクレジット消費への関心を踏まえ、現在のモデルで進めるか別のモデルが向くかを簡潔に提案し、利用者の選択を確認する。モデルごとの消費量や能力を推測で断定しない。すでに進行中の作業や小さな修正では会話の流れに従う。切り替えが必要なら利用者が行う。
