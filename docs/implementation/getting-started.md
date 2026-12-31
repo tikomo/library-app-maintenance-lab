@@ -73,6 +73,8 @@ npm run build
 
 テストはメモリ上のSQLiteで、同じ蔵書の重複貸出、本人以外の返却、期限通知の境界と重複防止を確認します。ブラウザー全体を対象とする自動テストではありません。
 
+ブラウザーで主要画面を開いて画像を保存する場合は、clientで npm run verify:ui を実行します。WindowsではGoogle Chrome、macOS・LinuxではPlaywrightのChromiumを使います。Chromiumがない環境では client で npx playwright install chromium を実行してください。確認用のAPIとViteは実行ごとに空きポートで起動し、一時フォルダーに作ったSQLiteを使います。確認で生成されたDBや画像は削除せず残します。詳細と未確認の範囲は[確認項目](../verification/test-cases.md)と[動作確認スキル](../../.agents/skills/verify-library-app/SKILL.md)を参照してください。
+
 - `client/src/views` は画面、`services` はログイン状態、`repositories` はAPI通信、`models` は型、`resources` と `styles` は文言・スタイル、`common` は共通UI。
 - `server/Api` はHTTPの受付と入出力、`Application` は貸出や期限確認の処理、`Domain` はデータ、`Infrastructure` はSQLiteとマイグレーション。
 

@@ -3,6 +3,9 @@
 ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返却を題材に設計から学ぶプロジェクトです。学習用アプリの初版を実装しています。
 
 - [アプリの起動と確認](docs/implementation/getting-started.md)
+- [画面の確認項目とシナリオ](docs/verification/test-cases.md)
+- [画面キャプチャーの一覧](docs/verification/captures/README.md)
+- [動作確認スキル](.agents/skills/verify-library-app/SKILL.md)
 
 - [要件定義書](docs/requirements/requirements.md)
 - [基本設計書](docs/design/basic-design.md)
@@ -11,6 +14,8 @@ ASP.NET Core、Webix Jet、TypeScript などを使い、図書館の貸出・返
 - [学習記事：要件定義のチェック編](articles/02-requirements-review.md)
 - [学習記事：基本設計編](articles/03-basic-design.md)
 - [学習記事：基本設計のチェック編](articles/04-basic-design-review.md)
+- [学習記事：アプリの実装編](articles/05-implementation.md)
+- [学習記事：画面の動作確認編](articles/06-verification-skill.md)
 - [要件定義のレビュー結果](docs/reviews/01-requirements-reframe.md)
 - [基本設計のレビュー結果](docs/reviews/02-basic-design-architect.md)
 - [基本設計レビュー後の検討メモ](docs/reviews/03-basic-design-follow-up.md)

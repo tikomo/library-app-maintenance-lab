@@ -11,6 +11,7 @@
 - **基本設計のAIレビュー**：Astraで[試作スキル](../.agents/skills/architect-design-review/SKILL.md)を使い、[レビュー結果](reviews/02-basic-design-architect.md)を記録。下表のR1〜R3は未決定。提案の採否はまだ決めていない。
 - **レビュー後の検討**：[別紙の検討メモ](reviews/03-basic-design-follow-up.md)にR1〜R3の判断時期と運用を含む候補を記録。対応の要否は今後相談する。
 - **環境構築・アプリ実装**：学習用の初版を作成。[起動と確認](implementation/getting-started.md)。Dev Containerの設定は未検証。仮実装の選択は下記に記録し、採否は今後相談する。
+- **画面の動作確認**：[確認項目とシナリオ](verification/test-cases.md)と、pstackを参考にした[プロジェクト用スキル](../.agents/skills/verify-library-app/SKILL.md)を作成。Playwrightで主要な画面とダイアログを開き、貸出・返却を確認し、[17枚の画面画像](verification/captures/2026-12-31T00-13-12-603Z-1f6d52b3/README.md)を保存。入力異常・通知発生・同時操作や見た目全体の自動判定は未実施。
 
 ## 初版の仮実装と確認状況
 

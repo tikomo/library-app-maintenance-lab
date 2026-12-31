@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "verify:ui": "node scripts/verify-ui.mjs"
   },
   "dependencies": {
     "webix": "^11.4.0",
     "webix-jet": "^2.3.0"
   },
   "devDependencies": {
+    "playwright": "^1.66.1",
     "typescript": "^5.9.0",
     "vite": "^7.0.0"
   }

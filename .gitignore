@@ -19,3 +19,6 @@ dist/
 
 # ローカルエディター設定
 .vscode/
+
+# 自動確認の実行結果はローカルに残す。共有する画像は内容を確認して個別に追加する
+/docs/verification/captures/*/
