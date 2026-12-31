@@ -8,6 +8,7 @@
 - 元の `library-learning-app` からGitの履歴を引き継ぎ、`library-app-maintenance-lab` に `main` と `develop` を用意した。この２つは準備開始時点では同じコミット。記事は元のリポジトリに残す。
 - 開発・保守の流れを疑似体験する。[ブランチとworktreeの運用案](development-workflow-draft.md)は相談用で、ブランチ名・worktreeの配置・資料の更新基準などは未決定。
 - Issueや変更に向けた作業場所の準備に、[プロジェクト用スキル](../.agents/skills/prepare-issue-worktree/SKILL.md)を作成。実際のIssueを使った動作確認は未実施。
+- 別クローンから `origin/develop` を基点に作業ブランチとworktreeを作るGitの手順を確認した。PR未マージのため、スキルのある作業ブランチをクローンして確認。別セッションのAIによるスキル実行は未検証。検証用のクローン・worktreeはローカルに残している。
 - 現在のアプリをリリース済みと仮定して進めるが、実際の公開や全テストの完了を意味しない。下記は元のプロジェクトから引き継いだ記録であり、今後、現行の要件・設計としてどう維持するかは別途整理する。
 
 ## 現在の状態
