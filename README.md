@@ -20,7 +20,8 @@ Issueから修正、テスト、PR、マージまでの一連の作業は、ま�
 - [#2 開発用リポジトリとAIの作業準備](articles/02-maintenance-repository.md)
 - [#3 Issueを読み、worktreeを作ってみた](articles/03-issue-worktree.md)
 - [#4 管理用リポジトリとworktreeの構成を考え直す](articles/04-management-and-worktrees.md)
-- [#5 クローン後の進め方を考え、AIのスキルを整える](articles/05-workflow-skills.md)
+- [#5 クローンした後、AIとの進め方を自分たちで考える](https://github.com/tikomo/library-workflow-project/blob/main/articles/05-workflow-skills.md)（管理用リポジトリ）
+- [#6 こんな進め方、誰かがもう考えているのでは？](https://github.com/tikomo/library-workflow-project/blob/main/articles/06-published-workflow-skills.md)（管理用リポジトリ）
 
 ## 別の構成での試行
 
