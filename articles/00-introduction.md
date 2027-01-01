@@ -37,6 +37,7 @@ Issueを書いた後、AIにどこまで任せられるのか。人間が途中�
 | [#2 開発用リポジトリとAIの作業準備](02-maintenance-repository.md) | 別リポジトリに指示書とスキルを置き、developのクローンを確認 |
 | [#3 Issueを読み、worktreeを作ってみた](03-issue-worktree.md) | Issueの作成と作業用worktreeの準備を試し、配置を振り返る |
 | [#4 管理用リポジトリとworktreeの構成を考え直す](04-management-and-worktrees.md) | 管理資料とアプリを分ける構成を考え、新しい環境を準備 |
+| [#5 クローン後の進め方を考え、AIのスキルを整える](05-workflow-skills.md) | 依頼方法を相談し、公開スキルを参考に進行手順を用意 |
 
 #2の時点では、実際のIssueをAIに読ませて作業を進める検証はまだ行っていません。記事一覧は試した内容に合わせて増やしていきます。
 
